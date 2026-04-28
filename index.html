@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#8B8B8B">
+<title>Real Sonhos Móveis Planejados</title>
+<style>
+:root {
+  --primary: #8B8B8B;
+  --primary-dark: #6B6B6B;
+  --accent: #C41E3A;
+  --accent-dark: #A01828;
+  --bg: #F5F5F5;
+  --surface: #FFFFFF;
+  --border: #E0E0E0;
+  --text: #2C2C2C;
+  --text2: #6B6B6B;
+  --text3: #999;
+  --green: #1E6B3C;
+  --green-bg: #E6F4EC;
+  --amber: #F59E0B;
+  --amber-bg: #FEF3C7;
+  --blue: #1967D2;
+  --blue-bg: #E8F0FE;
+  --red: #DC2626;
+  --nav-h: 56px;
+  --bottom-h: 65px;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100dvh; padding-bottom: var(--bottom-h); }
+
+/* HEADER */
+header { position: sticky; top: 0; z-index: 100; background: var(--primary); color: white; padding: 0 1rem; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 12px rgba(0,0,0,0.2); }
+.logo { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.5px; text-align: center; }
+.logo small { display: block; font-size: 0.6rem; font-weight: 400; opacity: 0.85; letter-spacing: 0.5px; }
+.desk-nav { display: none; gap: 4px; }
+.desk-nav button { background: rgba(255,255,255,0.15); border: none; color: white; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500; font-family: inherit; transition: background 0.15s; }
+.desk-nav button:hover { background: rgba(255,255,255,0.25); }
+.desk-nav button.active { background: rgba(255,255,255,0.3); }
+
+/* BOTTOM NAV */
+.nav-bottom { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: var(--surface); border-top: 1px solid var(--border); display: flex; height: var(--bottom-h); padding-bottom: env(safe-area-inset-bottom, 0); }
+.nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; border: none; color: var(--text3); font-size: 0.7rem; cursor: pointer; padding: 8px 4px; }
+.nav-item svg { width: 22px; height: 22px; }
+.nav-item.active { color: var(--primary); font-weight: 600; }
+
+/* PAGES */
+main { padding: 1rem; max-width: 900px; margin: 0 auto; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
+h2 { font-size: 1rem; margin-bottom: 0.75rem; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+h3 { font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text2); font-weight: 600; }
+
+/* FORMS */
+label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+input, select, textarea { width: 100%; padding: 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.95rem; font-family: inherit; background: var(--bg); color: var(--text); outline: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--primary); background: white; }
+textarea { resize: vertical; min-height: 60px; }
+.fg { margin-bottom: 0.75rem; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+.row4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.6rem; }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.15s; min-height: 42px; }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-green { background: var(--green); color: white; border-color: var(--green); }
+.btn-sm { padding: 7px 12px; font-size: 0.8rem; min-height: 34px; }
+.btn-full { width: 100%; }
+.btn-icon { padding: 8px; width: 36px; min-width: 36px; }
+
+/* BADGES */
+.badge { display: inline-block; padding: 3px 8px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-blue { background: var(--blue-bg); color: var(--blue); }
+.badge-purple { background: #F3E8FF; color: #7C3AED; }
+.badge-gray { background: #F3F4F6; color: #6B7280; }
+
+/* PEÇAS */
+.peca-row { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; margin-bottom: 0.6rem; }
+.peca-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.peca-num { width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
+
+/* TOTAL BAR */
+.total-bar { position: sticky; bottom: calc(var(--bottom-h) + 8px); background: var(--primary); color: white; border-radius: var(--radius); padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.2); margin-bottom: 1rem; z-index: 10; }
+.total-bar .lbl { font-size: 0.75rem; opacity: 0.85; }
+.total-bar .val { font-size: 1.6rem; font-weight: 700; }
+
+/* PROJETOS LIST */
+.proj-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 0.75rem; box-shadow: var(--shadow); }
+.proj-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+.proj-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+.proj-sub { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+.proj-value { font-size: 1.2rem; font-weight: 700; color: var(--green); margin-bottom: 0.75rem; }
+.proj-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* CORTE */
+.corte-item { border-bottom: 1px solid var(--border); padding: 0.75rem 0; }
+.corte-item:last-child { border-bottom: none; }
+.corte-esp { background: var(--primary); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; display: inline-block; margin-right: 6px; }
+
+/* PRINT */
+.print-wrap { background: white; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 1rem; }
+.print-header { background: var(--primary); color: white; padding: 1.5rem; }
+.print-header .empresa { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+.print-header .slogan { font-size: 0.85rem; opacity: 0.85; }
+.print-body { padding: 1.25rem; }
+.print-section { margin-bottom: 1.25rem; }
+.print-section-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text2); margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.print-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.print-table th { background: var(--bg); padding: 8px 6px; text-align: left; font-size: 0.7rem; text-transform: uppercase; color: var(--text2); border-bottom: 1px solid var(--border); }
+.print-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); }
+
+/* OVERLAY */
+.overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.5); align-items: flex-end; }
+.overlay.open { display: flex; }
+.sheet { background: var(--surface); border-radius: 20px 20px 0 0; padding: 1.5rem 1rem; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0)); width: 100%; max-height: 85dvh; overflow-y: auto; }
+.sheet-handle { width: 40px; height: 4px; border-radius: 2px; background: var(--border); margin: 0 auto 1rem; }
+.sheet-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+
+.empty { text-align: center; padding: 2rem 1rem; color: var(--text3); font-style: italic; }
+.info { background: var(--amber-bg); border: 1px solid var(--amber); border-radius: 8px; padding: 10px 12px; font-size: 0.82rem; color: var(--amber); display: flex; gap: 8px; margin-bottom: 1rem; }
+
+@media (min-width: 700px) {
+  .desk-nav { display: flex; }
+  .nav-bottom { display: none; }
+  main { padding: 1.5rem; }
+  body { padding-bottom: 0; }
+  .total-bar { bottom: 1rem; }
+  .overlay { align-items: center; }
+  .sheet { border-radius: 16px; max-width: 560px; margin: auto; padding-bottom: 1.5rem; }
+}
+
+@media print {
+  header, .nav-bottom, .desk-nav, .no-print, .total-bar { display: none !important; }
+  main { padding: 0; max-width: none; }
+  body { background: white; padding: 0; }
+  .print-wrap { border: none; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    REAL SONHOS<br>
+    <small>MÓVEIS PLANEJADOS</small>
+  </div>
+  <nav class="desk-nav">
+    <button class="active" onclick="nav('novo')">+ Novo Orçamento</button>
+    <button onclick="nav('projetos')">📋 Projetos</button>
+    <button onclick="nav('config')">⚙️ Config.</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- NOVO ORÇAMENTO -->
+<div id="page-novo" class="page active">
+  <div class="card">
+    <h2>👤 Cliente</h2>
+    <input type="hidden" id="orc-id">
+    <input type="hidden" id="cliente-id">
+    <div class="fg">
+      <label>Nome do cliente *</label>
+      <input id="cli-nome" placeholder="Nome completo" list="clientes-list">
+      <datalist id="clientes-list"></datalist>
+    </div>
+    <div class="row2">
+        <div class="fg"><label>WhatsApp</label><input id="cli-tel" placeholder="(16) 99999-9999"></div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label>Rua</label><input id="cli-rua" placeholder="Nome da rua"></div>
+      <div class="fg"><label>Número</label><input id="cli-num" placeholder="123"></div>
+    </div>
+    <div class="row3">
+      <div class="fg"><label>Bairro</label><input id="cli-bairro" placeholder="Bairro"></div>
+      <div class="fg"><label>Cidade</label><input id="cli-cidade" placeholder="Ribeirão Preto"></div>
+      <div class="fg"><label>CEP</label><input id="cli-cep" placeholder="14000-000"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🏠 Projeto</h2>
+    <div class="row2">
+      <div class="fg">
+        <label>Ambiente</label>
+        <select id="proj-amb">
+          <option>Cozinha</option><option>Dormitório</option><option>Sala</option>
+          <option>Banheiro</option><option>Escritório</option><option>Área de serviço</option><option>Outro</option>
+        </select>
+      </div>
+      <div class="fg"><label>Móvel / Descrição</label><input id="proj-movel" placeholder="Ex: Armário planejado"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📐 Peças MDF</h2>
+    <div class="info"><span>💡</span><span>Medidas em <strong>milímetros</strong>. Ex: porta 600 × 700 mm</span></div>
+    <div id="pecas-container"><div class="empty">Toque em + Peça</div></div>
+    <button class="btn btn-full" onclick="addPeca()">+ Adicionar Peça</button>
+  </div>
+
+  <div class="card">
+    <h2>🛠️ Serviços e Ferragens</h2>
+    <div class="fg">
+      <label>Mão de obra (R$)</label>
+      <input id="mao-obra" type="number" min="0" step="0.01" value="0" oninput="calcularTotal()">
+      <div style="font-size:0.75rem; color:var(--text2); margin-top:4px; font-style:italic;">💡 Valor fixo cobrado pela instalação/montagem do móvel</div>
+    </div>
+    <div id="extras-container"></div>
+    <button class="btn btn-full" onclick="addExtra()">+ Adicionar Serviço/Ferragem</button>
+  </div>
+
+  <div class="total-bar">
+    <div>
+      <div class="lbl">Total do orçamento</div>
+      <div class="val" id="total-display">R$ 0,00</div>
+    </div>
+    <button class="btn btn-green" onclick="salvarOrcamento()">💾 Salvar</button>
+  </div>
+</div>
+
+<!-- PROJETOS -->
+<div id="page-projetos" class="page">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+    <h2 style="margin:0;">📋 Projetos Salvos</h2>
+    <button class="btn btn-primary btn-sm" onclick="nav('novo'); limparForm()">+ Novo</button>
+  </div>
+  <div id="projetos-lista"><div class="empty">Nenhum projeto salvo ainda.</div></div>
+</div>
+
+<!-- VISUALIZAR PROJETO -->
+<div id="page-visualizar" class="page">
+  <div class="no-print" style="margin-bottom:1rem; display:flex; gap:8px;">
+    <button class="btn" onclick="nav('projetos')">← Voltar</button>
+    <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir / PDF</button>
+  </div>
+  <div class="print-wrap" id="area-print"></div>
+</div>
+
+<!-- PLANO DE CORTE -->
+<div id="page-corte" class="page">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+    <h2 style="margin:0;">🪚 Plano de Corte</h2>
+    <button class="btn btn-sm" onclick="nav('projetos')">← Voltar</button>
+  </div>
+  <div id="corte-container"></div>
+</div>
+
+<!-- CONFIG -->
+<div id="page-config" class="page">
+  <h2>⚙️ Configurações</h2>
+
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+      <h3 style="margin:0;">📦 Catálogo de MDF</h3>
+      <button class="btn btn-primary btn-sm" onclick="abrirModalMdf()">+ Novo</button>
+    </div>
+    <p style="font-size:0.82rem; color:var(--text2); margin-bottom:0.75rem;">Cadastre os tipos de MDF que você usa com nome, espessura e preço da chapa. Na hora de montar as peças, só seleciona do catálogo!</p>
+    <div id="catalogo-lista"><div class="empty" style="padding:1rem;">Nenhum MDF cadastrado ainda.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Markup (Despesas + Lucro)</h3>
+    <div class="fg"><label>Aluguel do barracão (%)</label><input id="mk-aluguel" type="number" min="0" max="100" step="0.5" oninput="atualizarMkTotal()"></div>
+    <div class="fg"><label>Salários / Funcionários (%)</label><input id="mk-func" type="number" min="0" max="100" step="0.5" oninput="atualizarMkTotal()"></div>
+    <div class="fg"><label>Energia elétrica (%)</label><input id="mk-energia" type="number" min="0" max="100" step="0.5" oninput="atualizarMkTotal()"></div>
+    <div class="fg"><label>Impostos / Taxas (%)</label><input id="mk-impostos" type="number" min="0" max="100" step="0.5" oninput="atualizarMkTotal()"></div>
+    <div class="fg"><label>Outras despesas (%)</label><input id="mk-outros" type="number" min="0" max="100" step="0.5" oninput="atualizarMkTotal()"></div>
+    <div class="fg"><label>Lucro desejado (%)</label><input id="mk-lucro" type="number" min="0" max="100" step="0.5" oninput="atualizarMkTotal()"></div>
+    <div style="background:var(--bg); border-radius:8px; padding:0.75rem; margin-top:0.5rem;">
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+        <span>Total despesas + lucro:</span><strong id="mk-total-pct">0%</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
+        <span>Fator multiplicador:</span><strong id="mk-fator">1.00×</strong>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary btn-full" onclick="salvarConfig()">💾 Salvar Configurações</button>
+
+  <div class="card">
+    <h3>Backup dos Dados</h3>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button class="btn btn-full" onclick="exportar()">📥 Exportar Backup</button>
+      <button class="btn btn-full" onclick="document.getElementById('import-file').click()">📤 Importar Backup</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importar(this)">
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- BOTTOM NAV MOBILE -->
+<nav class="nav-bottom">
+  <button class="nav-item active" onclick="nav('novo')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+    Novo
+  </button>
+  <button class="nav-item" onclick="nav('projetos')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+    Projetos
+  </button>
+  <button class="nav-item" onclick="nav('config')">
+    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    Config
+  </button>
+</nav>
+
+<!-- MODAL MDF -->
+<div class="overlay" id="modal-mdf">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="mdf-modal-titulo">Novo Tipo de MDF</div>
+    <input type="hidden" id="mdf-id">
+    <div class="fg"><label>Nome / Tipo *</label><input id="mdf-nome" placeholder="Ex: BP Branco, Nogueira, Preto TX"></div>
+    <div class="row2">
+      <div class="fg"><label>Espessura</label>
+        <select id="mdf-esp">
+          <option>3mm</option><option>6mm</option><option>9mm</option>
+          <option selected>15mm</option><option>18mm</option><option>25mm</option>
+        </select>
+      </div>
+      <div class="fg"><label>Preço / Chapa (R$) *</label><input id="mdf-preco" type="number" step="0.01" placeholder="0,00"></div>
+    </div>
+    <div class="actions" style="flex-direction:column; margin-top:0.5rem;">
+      <button class="btn btn-primary btn-full" onclick="salvarMdf()">Salvar</button>
+      <button class="btn btn-full" onclick="fecharModal('modal-mdf')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DB =====
+let db = {
+  clientes: [],
+  projetos: [],
+  catalogoMdf: [],
+  cfg: {
+    markup: { aluguel: 5, func: 15, energia: 3, impostos: 6, outros: 1, lucro: 20 }
+  }
+};
+
+const ESPESSURAS = ['3mm', '6mm', '9mm', '15mm', '18mm', '25mm'];
+const CHAPA_L = 2750, CHAPA_A = 1850, PERDA = 0.05;
+const AREA_CHAPA = (CHAPA_L * CHAPA_A) / 1e6;
+
+let pecas = [];
+let extras = [];
+
+function save() {
+  try { localStorage.setItem('RealSonhosV3', JSON.stringify(db)); } catch(e) {}
+}
+
+function load() {
+  try {
+    const r = localStorage.getItem('RealSonhosV3');
+    if (r) db = JSON.parse(r);
+    if (!db.cfg) db.cfg = { markup: {} };
+    if (!db.cfg.markup) db.cfg.markup = { aluguel: 5, func: 15, energia: 3, impostos: 6, outros: 1, lucro: 20 };
+    if (!db.catalogoMdf) db.catalogoMdf = [];
+  } catch(e) {}
+}
+
+function fmt(n) { return 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function fN(n, d = 2) { return Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+function hoje() { return new Date().toLocaleDateString('pt-BR'); }
+function v(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+
+function abrirModal(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
+function fecharModal(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.remove('open'); document.body.style.overflow = ''; }
+}
+
+// ===== NAV =====
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item, .desk-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  
+  document.querySelectorAll('.nav-item, .desk-nav button').forEach(b => {
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + page + "'")) {
+      b.classList.add('active');
+    }
+  });
+  
+  if (page === 'projetos') renderProjetos();
+  if (page === 'config') loadConfig();
+  if (page === 'novo') renderPecas();
+  
+  window.scrollTo(0, 0);
+}
+
+// ===== PEÇAS =====
+function addPeca(id = '', nome = '', larg = '', alt = '', qtd = 1, esp = '15mm', tipo = '', precoChapa = 0) {
+  pecas.push({ id: id || Date.now() + '', nome, larg, alt, qtd, esp, tipo, precoChapa });
+  renderPecas();
+}
+
+function removePeca(id) {
+  pecas = pecas.filter(p => p.id !== id);
+  renderPecas();
+  calcularTotal();
+}
+
+function upPeca(id, campo, val) {
+  const p = pecas.find(x => x.id === id);
+  if (!p) return;
+  p[campo] = ['nome', 'esp', 'tipo'].includes(campo) ? val : (parseFloat(val) || 0);
+  atualizarSubtotalPeca(id);
+  calcularTotal();
+}
+
+function selecionarMdf(pecaId, mdfId) {
+  if (!mdfId) return;
+  const mdf = db.catalogoMdf.find(m => m.id === mdfId);
+  if (!mdf) return;
+  const p = pecas.find(x => x.id === pecaId);
+  p.tipo = mdf.nome;
+  p.esp = mdf.esp;
+  p.precoChapa = mdf.preco;
+  // Atualizar campos visuais
+  const tipoEl = document.getElementById('tipo-' + pecaId);
+  const espEl = document.getElementById('esp-' + pecaId);
+  const precoEl = document.getElementById('preco-' + pecaId);
+  if (tipoEl) tipoEl.value = mdf.nome;
+  if (espEl) espEl.value = mdf.esp;
+  if (precoEl) precoEl.value = mdf.preco;
+  atualizarSubtotalPeca(pecaId);
+  calcularTotal();
+}
+
+function atualizarSubtotalPeca(id) {
+  const p = pecas.find(x => x.id === id);
+  const el = document.getElementById('sub-' + id);
+  if (!el || !p) return;
+  const area = (p.larg * p.alt * p.qtd) / 1e6;
+  const areaComPerda = area * (1 + PERDA);
+  const chapas = Math.ceil(areaComPerda / AREA_CHAPA);
+  const custo = chapas * (parseFloat(p.precoChapa) || 0);
+  el.textContent = custo > 0 ? 'R$ ' + custo.toFixed(2).replace('.', ',') : 'R$ 0,00';
+}
+
+function renderPecas() {
+  const cont = document.getElementById('pecas-container');
+  if (!pecas.length) {
+    cont.innerHTML = '<div class="empty">Toque em + Adicionar Peça</div>';
+    return;
+  }
+
+  const espOpts = esp => ESPESSURAS.map(e => `<option value="${e}"${esp === e ? ' selected' : ''}>${e}</option>`).join('');
+  const mdfOpts = () => ['<option value="">-- Selecionar do catálogo --</option>',
+    ...db.catalogoMdf.map(m => `<option value="${m.id}">${m.nome} ${m.esp} — R$${Number(m.preco).toFixed(2)}/chapa</option>`)
+  ].join('');
+
+  cont.innerHTML = pecas.map((p, i) => `
+    <div class="peca-row">
+      <div class="peca-header">
+        <div class="peca-num">${i + 1}</div>
+        <input value="${p.nome}" oninput="upPeca('${p.id}','nome',this.value)" placeholder="Nome da peça" style="flex:1;">
+        <button class="btn btn-icon" style="border-color:#fee; color:#dc2626;" onclick="removePeca('${p.id}')">🗑</button>
+      </div>
+      <div class="fg" style="margin-bottom:0.5rem;">
+        <label>Tipo de MDF</label>
+        <select onchange="selecionarMdf('${p.id}', this.value)">${mdfOpts()}</select>
+      </div>
+      <div class="row3" style="margin-bottom:0.5rem;">
+        <div class="fg" style="margin:0;"><label>Tipo / Cor</label><input id="tipo-${p.id}" value="${p.tipo || ''}" oninput="upPeca('${p.id}','tipo',this.value)" placeholder="BP Branco, Nogueira..."></div>
+        <div class="fg" style="margin:0;"><label>Espessura</label><select id="esp-${p.id}" onchange="upPeca('${p.id}','esp',this.value)">${espOpts(p.esp)}</select></div>
+        <div class="fg" style="margin:0;"><label>R$ / Chapa</label><input id="preco-${p.id}" type="number" value="${p.precoChapa || ''}" step="0.01" oninput="upPeca('${p.id}','precoChapa',this.value)" placeholder="0,00"></div>
+      </div>
+      <div class="row4">
+        <div class="fg" style="margin:0;"><label>Larg/Comp mm</label><input type="number" value="${p.larg || ''}" min="1" oninput="upPeca('${p.id}','larg',this.value)" placeholder="1200"></div>
+        <div class="fg" style="margin:0;"><label>Alt/Prof mm</label><input type="number" value="${p.alt || ''}" min="1" oninput="upPeca('${p.id}','alt',this.value)" placeholder="300"></div>
+        <div class="fg" style="margin:0;"><label>Qtd</label><input type="number" value="${p.qtd || 1}" min="1" oninput="upPeca('${p.id}','qtd',this.value)" style="text-align:center;"></div>
+        <div class="fg" style="margin:0; display:flex; flex-direction:column; justify-content:flex-end;">
+          <label>Subtotal</label>
+          <div id="sub-${p.id}" style="padding:10px 8px; background:var(--bg); border:1.5px solid var(--border); border-radius:8px; font-size:0.85rem; font-weight:700; color:var(--green); text-align:right;">R$ 0,00</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  pecas.forEach(p => atualizarSubtotalPeca(p.id));
+}
+
+// ===== EXTRAS =====
+function addExtra(id = '', nome = '', valor = 0) {
+  extras.push({ id: id || Date.now() + '', nome, valor });
+  renderExtras();
+}
+
+function removeExtra(id) {
+  extras = extras.filter(e => e.id !== id);
+  renderExtras();
+  calcularTotal();
+}
+
+function upExtra(id, campo, val) {
+  const e = extras.find(x => x.id === id);
+  if (!e) return;
+  e[campo] = campo === 'nome' ? val : (parseFloat(val) || 0);
+  calcularTotal();
+}
+
+function renderExtras() {
+  const cont = document.getElementById('extras-container');
+  if (!extras.length) return;
+  
+  cont.innerHTML = extras.map(e => `
+    <div style="display:flex; gap:8px; margin-bottom:0.6rem;">
+      <input value="${e.nome}" oninput="upExtra('${e.id}','nome',this.value)" placeholder="Descrição" style="flex:2;">
+      <input type="number" value="${e.valor || ''}" step="0.01" oninput="upExtra('${e.id}','valor',this.value)" placeholder="Valor R$" style="flex:1;">
+      <button class="btn btn-icon" style="border-color:#fee; color:#dc2626;" onclick="removeExtra('${e.id}')">🗑</button>
+    </div>
+  `).join('');
+}
+
+// ===== CALCULAR =====
+function calcularTotal() {
+  // Agrupar por tipo+espessura para calcular chapas
+  const grupos = {};
+  pecas.forEach(p => {
+    if (!p.larg || !p.alt || !p.qtd) return;
+    const chave = (p.tipo || 'sem-tipo') + '|' + p.esp;
+    if (!grupos[chave]) grupos[chave] = { areaTotal: 0, precoChapa: p.precoChapa || 0, tipo: p.tipo, esp: p.esp };
+    grupos[chave].areaTotal += (p.larg * p.alt * p.qtd) / 1e6;
+  });
+
+  let custoMaterial = 0;
+  Object.values(grupos).forEach(g => {
+    const areaComPerda = g.areaTotal * (1 + PERDA);
+    const chapas = Math.ceil(areaComPerda / AREA_CHAPA);
+    custoMaterial += chapas * (parseFloat(g.precoChapa) || 0);
+  });
+
+  const mdo = parseFloat(v('mao-obra')) || 0;
+  const extrasTotal = extras.reduce((s, e) => s + (parseFloat(e.valor) || 0), 0);
+  const custoTotal = custoMaterial + mdo + extrasTotal;
+
+  const mk = db.cfg.markup;
+  const totalPct = (mk.aluguel + mk.func + mk.energia + mk.impostos + mk.outros + mk.lucro) / 100;
+  const fator = totalPct < 1 ? (1 / (1 - totalPct)) : 3;
+  const precoVenda = custoTotal * fator;
+
+  document.getElementById('total-display').textContent = fmt(precoVenda);
+}
+
+// ===== SALVAR ORÇAMENTO =====
+function salvarOrcamento() {
+  const clienteNome = v('cli-nome').trim();
+  if (!clienteNome) { alert('Informe o nome do cliente!'); return; }
+  if (!pecas.length) { alert('Adicione pelo menos uma peça!'); return; }
+  
+  // Criar ou atualizar cliente
+  let cliente = db.clientes.find(c => c.nome.toLowerCase() === clienteNome.toLowerCase());
+  if (!cliente) {
+    cliente = {
+      id: Date.now() + '',
+      nome: clienteNome,
+      tel: v('cli-tel'),
+      rua: v('cli-rua'),
+      num: v('cli-num'),
+      bairro: v('cli-bairro'),
+      cidade: v('cli-cidade'),
+      cep: v('cli-cep')
+    };
+    db.clientes.push(cliente);
+  } else {
+    cliente.tel = v('cli-tel');
+    cliente.rua = v('cli-rua');
+    cliente.num = v('cli-num');
+    cliente.bairro = v('cli-bairro');
+    cliente.cidade = v('cli-cidade');
+    cliente.cep = v('cli-cep');
+  }
+  
+  // Calcular totais por tipo de MDF
+  const grupos = {};
+  pecas.forEach(p => {
+    if (!p.larg || !p.alt || !p.qtd) return;
+    const chave = (p.tipo || 'Sem tipo') + '|' + p.esp;
+    if (!grupos[chave]) grupos[chave] = { areaTotal: 0, precoChapa: p.precoChapa || 0, tipo: p.tipo || 'Sem tipo', esp: p.esp };
+    grupos[chave].areaTotal += (p.larg * p.alt * p.qtd) / 1e6;
+  });
+
+  let custoMaterial = 0;
+  const chapasUsadas = [];
+  Object.values(grupos).forEach(g => {
+    const areaComPerda = g.areaTotal * (1 + PERDA);
+    const chapas = Math.ceil(areaComPerda / AREA_CHAPA);
+    const custo = chapas * (parseFloat(g.precoChapa) || 0);
+    custoMaterial += custo;
+    chapasUsadas.push({ tipo: g.tipo, esp: g.esp, areaTotal: g.areaTotal, areaComPerda, chapas, precoChapa: g.precoChapa, custo });
+  });
+  
+  const mdo = parseFloat(v('mao-obra')) || 0;
+  const extrasTotal = extras.reduce((s, e) => s + (parseFloat(e.valor) || 0), 0);
+  const custoTotal = custoMaterial + mdo + extrasTotal;
+  
+  const mk = db.cfg.markup;
+  const totalPct = (mk.aluguel + mk.func + mk.energia + mk.impostos + mk.outros + mk.lucro) / 100;
+  const fator = totalPct < 1 ? (1 / (1 - totalPct)) : 3;
+  const precoVenda = custoTotal * fator;
+  
+  const projeto = {
+    id: v('orc-id') || Date.now() + '',
+    clienteId: cliente.id,
+    ambiente: v('proj-amb'),
+    movel: v('proj-movel'),
+    pecas: JSON.parse(JSON.stringify(pecas)),
+    extras: JSON.parse(JSON.stringify(extras)),
+    mdo,
+    chapas: chapasUsadas,
+    custoMaterial,
+    custoTotal,
+    precoVenda,
+    status: 'Orçamento',
+    data: hoje()
+  };
+  
+  const existingIndex = db.projetos.findIndex(p => p.id === projeto.id);
+  if (existingIndex > -1) {
+    projeto.status = db.projetos[existingIndex].status;
+    db.projetos[existingIndex] = projeto;
+  } else {
+    db.projetos.unshift(projeto);
+  }
+  
+  save();
+  alert('Orçamento salvo com sucesso!');
+  limparForm();
+  nav('projetos');
+}
+
+function limparForm() {
+  ['orc-id', 'cliente-id', 'cli-nome', 'cli-tel', 'cli-rua', 'cli-num', 'cli-bairro', 'cli-cidade', 'cli-cep', 'proj-movel'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('mao-obra').value = '0';
+  pecas = [];
+  extras = [];
+  renderPecas();
+  document.getElementById('extras-container').innerHTML = '';
+  calcularTotal();
+}
+
+// ===== PROJETOS =====
+function renderProjetos() {
+  const cont = document.getElementById('projetos-lista');
+  if (!db.projetos.length) {
+    cont.innerHTML = '<div class="empty">Nenhum projeto salvo ainda.<br>Toque em + Novo para começar.</div>';
+    return;
+  }
+  
+  const statusClass = { 
+    'Orçamento': 'badge-amber', 
+    'Aprovado': 'badge-green', 
+    'Em Fabricação': 'badge-purple',
+    'Finalizado': 'badge-blue' 
+  };
+  
+  cont.innerHTML = db.projetos.map(p => {
+    const cliente = db.clientes.find(c => c.id === p.clienteId) || { nome: '—' };
+    return `
+      <div class="proj-item">
+        <div class="proj-header">
+          <div class="proj-title">${cliente.nome}</div>
+          <span class="badge ${statusClass[p.status] || 'badge-amber'}">${p.status}</span>
+        </div>
+        <div class="proj-sub">${p.ambiente}${p.movel ? ' — ' + p.movel : ''} · ${p.data}</div>
+        <div class="proj-value">${fmt(p.precoVenda)}</div>
+        <div class="proj-actions">
+          <button class="btn btn-sm" onclick="verProjeto('${p.id}')">👁 Ver</button>
+          <button class="btn btn-sm" onclick="verCorte('${p.id}')">🪚 Corte</button>
+          <button class="btn btn-sm" onclick="editarProjeto('${p.id}')">✏️ Editar</button>
+          <select class="btn btn-sm" style="padding:7px 10px;" onchange="mudarStatus('${p.id}', this.value)">
+            ${['Orçamento', 'Aprovado', 'Em Fabricação', 'Finalizado'].map(s => `<option${s === p.status ? ' selected' : ''}>${s}</option>`).join('')}
+          </select>
+          <button class="btn btn-sm" style="border-color:#fee; color:#dc2626;" onclick="excluirProjeto('${p.id}')">🗑 Excluir</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function mudarStatus(id, status) {
+  const p = db.projetos.find(x => x.id === id);
+  p.status = status;
+  save();
+  renderProjetos();
+}
+
+function excluirProjeto(id) {
+  if (!confirm('Excluir este projeto?')) return;
+  db.projetos = db.projetos.filter(p => p.id !== id);
+  save();
+  renderProjetos();
+}
+
+function editarProjeto(id) {
+  const p = db.projetos.find(x => x.id === id);
+  const cliente = db.clientes.find(c => c.id === p.clienteId);
+  
+  document.getElementById('orc-id').value = p.id;
+  document.getElementById('cliente-id').value = p.clienteId;
+  document.getElementById('cli-nome').value = cliente ? cliente.nome : '';
+  document.getElementById('cli-tel').value = cliente ? cliente.tel : '';
+  document.getElementById('cli-rua').value = cliente ? (cliente.rua || '') : '';
+  document.getElementById('cli-num').value = cliente ? (cliente.num || '') : '';
+  document.getElementById('cli-bairro').value = cliente ? (cliente.bairro || '') : '';
+  document.getElementById('cli-cidade').value = cliente ? (cliente.cidade || '') : '';
+  document.getElementById('cli-cep').value = cliente ? (cliente.cep || '') : '';
+  document.getElementById('proj-amb').value = p.ambiente;
+  document.getElementById('proj-movel').value = p.movel;
+  document.getElementById('mao-obra').value = p.mdo || 0;
+  
+  pecas = JSON.parse(JSON.stringify(p.pecas));
+  extras = p.extras ? JSON.parse(JSON.stringify(p.extras)) : [];
+  renderPecas();
+  renderExtras();
+  calcularTotal();
+  nav('novo');
+}
+
+function verProjeto(id) {
+  const p = db.projetos.find(x => x.id === id);
+  const cliente = db.clientes.find(c => c.id === p.clienteId) || { nome: '—', tel: '', end: '', cidade: '' };
+  
+  const pecasHtml = p.pecas.map((pc, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${pc.nome || 'Peça sem nome'}${pc.tipo ? '<br><small style="color:var(--text2);">' + pc.tipo + '</small>' : ''}</td>
+      <td style="text-align:center;">${pc.larg} × ${pc.alt} mm</td>
+      <td style="text-align:center;">${pc.qtd}</td>
+      <td style="text-align:center;">${pc.esp}</td>
+    </tr>
+  `).join('');
+  
+  let extrasHtml = '';
+  if (p.extras && p.extras.length) {
+    extrasHtml = `<div class="print-section">
+      <div class="print-section-title">Serviços e Ferragens</div>
+      ${p.extras.map(e => `<div style="padding:6px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between;"><span>${e.nome}</span><strong>${fmt(e.valor)}</strong></div>`).join('')}
+    </div>`;
+  }
+  
+  const chapasHtml = p.chapas && p.chapas.length ? `<div class="print-section">
+    <div class="print-section-title">Materiais Utilizados</div>
+    ${p.chapas.map(ch => `<div style="padding:6px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+      <div><strong>${ch.tipo}</strong> <span style="color:var(--text2);">${ch.esp}</span><br><small style="color:var(--text2);">${ch.chapas} chapa${ch.chapas !== 1 ? 's' : ''} · Área: ${Number(ch.areaTotal).toFixed(4)}m²</small></div>
+      <strong>${fmt(ch.custo)}</strong>
+    </div>`).join('')}
+  </div>` : '';
+  
+  document.getElementById('area-print').innerHTML = `
+    <div class="print-header">
+      <div class="empresa">REAL SONHOS</div>
+      <div class="slogan">Móveis Planejados</div>
+    </div>
+    <div class="print-body">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+        <div>
+          <div style="font-size:1.2rem; font-weight:700;">ORÇAMENTO</div>
+          <div style="font-size:0.85rem; color:var(--text2);">${p.data}</div>
+        </div>
+        <span class="badge ${p.status === 'Aprovado' ? 'badge-green' : p.status === 'Em Fabricação' ? 'badge-purple' : p.status === 'Finalizado' ? 'badge-blue' : 'badge-amber'}">${p.status}</span>
+      </div>
+      
+      <div class="print-section">
+        <div class="print-section-title">Cliente</div>
+        <strong>${cliente.nome}</strong><br>
+        ${cliente.tel ? '📱 ' + cliente.tel + '<br>' : ''}
+        ${cliente.rua ? cliente.rua + (cliente.num ? ', ' + cliente.num : '') + '<br>' : ''}
+        ${cliente.bairro ? cliente.bairro + '<br>' : ''}
+        ${cliente.cidade ? cliente.cidade : ''}${cliente.cep ? ' — CEP: ' + cliente.cep : ''}
+      </div>
+      
+      <div class="print-section">
+        <div class="print-section-title">Projeto</div>
+        <strong>${p.ambiente}${p.movel ? ' — ' + p.movel : ''}</strong>
+      </div>
+      
+      <div class="print-section">
+        <div class="print-section-title">Peças</div>
+        <table class="print-table">
+          <thead>
+            <tr><th>#</th><th>Descrição</th><th style="text-align:center;">Dimensões</th><th style="text-align:center;">Qtd</th><th style="text-align:center;">Espessura</th></tr>
+          </thead>
+          <tbody>${pecasHtml}</tbody>
+        </table>
+      </div>
+      
+      ${extrasHtml}
+      ${chapasHtml}
+      
+      ${p.mdo > 0 ? `<div class="print-section"><div class="print-section-title">Mão de Obra</div><strong>${fmt(p.mdo)}</strong></div>` : ''}
+      
+      <div style="background:var(--bg); border-radius:8px; padding:1rem; margin-top:1rem; text-align:right;">
+        <div style="font-size:0.75rem; color:var(--text2); margin-bottom:4px;">VALOR TOTAL DO ORÇAMENTO</div>
+        <div style="font-size:2rem; font-weight:700; color:var(--primary);">${fmt(p.precoVenda)}</div>
+      </div>
+    </div>
+  `;
+  
+  nav('visualizar');
+}
+
+function verCorte(id) {
+  const p = db.projetos.find(x => x.id === id);
+  const cliente = db.clientes.find(c => c.id === p.clienteId) || { nome: '—' };
+  
+  // Agrupar peças por tipo + espessura
+  const grupos = {};
+  p.pecas.forEach(pc => {
+    const chave = (pc.tipo || 'Sem tipo') + ' ' + pc.esp;
+    if (!grupos[chave]) grupos[chave] = [];
+    grupos[chave].push(pc);
+  });
+
+  let html = `<div class="card">
+    <h2>🪚 Plano de Corte</h2>
+    <div style="margin-bottom:1rem;">
+      <strong>${cliente.nome}</strong><br>
+      <span style="color:var(--text2); font-size:0.9rem;">${p.ambiente}${p.movel ? ' — ' + p.movel : ''}</span>
+    </div>`;
+
+  Object.keys(grupos).sort().forEach(chave => {
+    const pcs = grupos[chave];
+    html += `<h3 style="margin:0.75rem 0 0.5rem;"><span class="corte-esp">${chave}</span> ${pcs.length} peça${pcs.length !== 1 ? 's' : ''}</h3>`;
+    pcs.forEach((pc, i) => {
+      html += `<div class="corte-item">
+        <strong>${pc.qtd}×</strong> ${pc.nome || 'Peça ' + (i + 1)} — <strong>${pc.larg} × ${pc.alt} mm</strong>
+      </div>`;
+    });
+  });
+  
+  html += `</div>`;
+  
+  document.getElementById('corte-container').innerHTML = html;
+  nav('corte');
+}
+
+// ===== CATÁLOGO MDF =====
+function abrirModalMdf(id) {
+  document.getElementById('mdf-id').value = '';
+  document.getElementById('mdf-nome').value = '';
+  document.getElementById('mdf-esp').value = '15mm';
+  document.getElementById('mdf-preco').value = '';
+  document.getElementById('mdf-modal-titulo').textContent = 'Novo Tipo de MDF';
+  if (id) {
+    const m = db.catalogoMdf.find(x => x.id === id);
+    document.getElementById('mdf-id').value = m.id;
+    document.getElementById('mdf-nome').value = m.nome;
+    document.getElementById('mdf-esp').value = m.esp;
+    document.getElementById('mdf-preco').value = m.preco;
+    document.getElementById('mdf-modal-titulo').textContent = 'Editar MDF';
+  }
+  abrirModal('modal-mdf');
+}
+
+function salvarMdf() {
+  const nome = v('mdf-nome').trim();
+  const preco = parseFloat(v('mdf-preco'));
+  if (!nome) { alert('Informe o nome!'); return; }
+  if (!preco || preco <= 0) { alert('Informe o preço!'); return; }
+  const id = v('mdf-id');
+  const mdf = { id: id || Date.now() + '', nome, esp: v('mdf-esp'), preco };
+  if (id) db.catalogoMdf[db.catalogoMdf.findIndex(x => x.id === id)] = mdf;
+  else db.catalogoMdf.push(mdf);
+  save();
+  fecharModal('modal-mdf');
+  renderCatalogoMdf();
+}
+
+function excluirMdf(id) {
+  if (!confirm('Excluir este MDF do catálogo?')) return;
+  db.catalogoMdf = db.catalogoMdf.filter(x => x.id !== id);
+  save();
+  renderCatalogoMdf();
+}
+
+function renderCatalogoMdf() {
+  const el = document.getElementById('catalogo-lista');
+  if (!el) return;
+  if (!db.catalogoMdf.length) {
+    el.innerHTML = '<div class="empty" style="padding:1rem;">Nenhum MDF cadastrado ainda.</div>';
+    return;
+  }
+  el.innerHTML = db.catalogoMdf.map(m => `
+    <div style="display:flex; align-items:center; gap:8px; padding:0.6rem 0; border-bottom:1px solid var(--border);">
+      <div style="flex:1;">
+        <strong>${m.nome}</strong> <span style="background:var(--bg); border-radius:4px; padding:2px 6px; font-size:0.72rem; color:var(--text2);">${m.esp}</span><br>
+        <span style="font-size:0.82rem; color:var(--green);">R$ ${Number(m.preco).toFixed(2).replace('.', ',')} / chapa</span>
+      </div>
+      <button class="btn btn-sm" onclick="abrirModalMdf('${m.id}')">✏️</button>
+      <button class="btn btn-sm btn-danger" onclick="excluirMdf('${m.id}')">🗑</button>
+    </div>
+  `).join('');
+}
+
+// ===== CONFIG =====
+function loadConfig() {
+  const mk = db.cfg.markup;
+  document.getElementById('mk-aluguel').value = mk.aluguel || 0;
+  document.getElementById('mk-func').value = mk.func || 0;
+  document.getElementById('mk-energia').value = mk.energia || 0;
+  document.getElementById('mk-impostos').value = mk.impostos || 0;
+  document.getElementById('mk-outros').value = mk.outros || 0;
+  document.getElementById('mk-lucro').value = mk.lucro || 0;
+  renderCatalogoMdf();
+  atualizarMkTotal();
+}
+
+function atualizarMkTotal() {
+  const total = ['mk-aluguel', 'mk-func', 'mk-energia', 'mk-impostos', 'mk-outros', 'mk-lucro']
+    .reduce((s, id) => s + (parseFloat(v(id)) || 0), 0);
+  const fator = total < 100 ? (1 / (1 - total / 100)) : 99;
+  
+  document.getElementById('mk-total-pct').textContent = fN(total, 1) + '%';
+  document.getElementById('mk-fator').textContent = fN(fator, 2) + '×';
+}
+
+function salvarConfig() {
+  db.cfg.markup = {
+    aluguel: parseFloat(v('mk-aluguel')) || 0,
+    func: parseFloat(v('mk-func')) || 0,
+    energia: parseFloat(v('mk-energia')) || 0,
+    impostos: parseFloat(v('mk-impostos')) || 0,
+    outros: parseFloat(v('mk-outros')) || 0,
+    lucro: parseFloat(v('mk-lucro')) || 0
+  };
+  save();
+  alert('Configurações salvas!');
+}
+
+// ===== BACKUP =====
+function exportar() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'real-sonhos-backup-' + new Date().toISOString().split('T')[0] + '.json';
+  a.click();
+}
+
+function importar(inp) {
+  const f = inp.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!confirm('Substituir todos os dados atuais?')) return;
+      db = data;
+      save();
+      alert('Backup importado com sucesso!');
+      location.reload();
+    } catch {
+      alert('Erro ao importar arquivo!');
+    }
+  };
+  r.readAsText(f);
+  inp.value = '';
+}
+
+// ===== AUTOCOMPLETE CLIENTES =====
+function atualizarClientesList() {
+  const list = document.getElementById('clientes-list');
+  list.innerHTML = db.clientes.map(c => `<option value="${c.nome}">`).join('');
+}
+
+document.getElementById('cli-nome').addEventListener('input', function() {
+  const nome = this.value.toLowerCase();
+  const cliente = db.clientes.find(c => c.nome.toLowerCase() === nome);
+  if (cliente) {
+    document.getElementById('cliente-id').value = cliente.id;
+    document.getElementById('cli-tel').value = cliente.tel || '';
+    document.getElementById('cli-rua').value = cliente.rua || '';
+    document.getElementById('cli-num').value = cliente.num || '';
+    document.getElementById('cli-bairro').value = cliente.bairro || '';
+    document.getElementById('cli-cidade').value = cliente.cidade || '';
+    document.getElementById('cli-cep').value = cliente.cep || '';
+  }
+});
+
+// ===== INIT =====
+load();
+addPeca();
+atualizarClientesList();
+loadConfig();
+
+// Fechar modais clicando fora
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) fecharModal(o.id); });
+});
+</script>
+</body>
+</html>
